@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ateliê Aurora · Salão de Beleza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --sand:#F1E7DA; --sand-2:#E6D6C2; --ink:#2E2B28; --gray:#8A8782; --line:#E4DED5;
+  --gold:#B8924A; --gold-2:#D9B877; --on-gold:#2A2012;
+  --serif:"Cormorant Garamond","Georgia",serif; --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1C1A18; --sand:#26231F; --sand-2:#322D27; --ink:#F3ECE1; --gray:#A39E96; --line:#3A3631; --gold:#D9B877; --gold-2:#E8CD9A; --on-gold:#1C1A18}
+}
+:root[data-theme="dark"]{--bg:#1C1A18; --sand:#26231F; --sand-2:#322D27; --ink:#F3ECE1; --gray:#A39E96; --line:#3A3631; --gold:#D9B877; --gold-2:#E8CD9A; --on-gold:#1C1A18}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.6vw,3.1rem)}
+p{margin:0}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:19;background:var(--bg)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--serif);font-size:1.6rem;font-weight:600;text-decoration:none;letter-spacing:.01em}
+.logo span{color:var(--gold)}
+nav ul{display:flex;gap:2rem;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-size:.95rem;color:var(--gray);transition:color .2s}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--gold);color:var(--on-gold);padding:.85rem 1.7rem;border-radius:999px;text-decoration:none;font-weight:500;font-size:.98rem;border:0;cursor:pointer;font-family:inherit;transition:background .2s,transform .2s}
+.btn:hover{background:var(--gold-2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--gold)}
+.btn.ghost:hover{background:var(--sand)}
+.nav .btn{padding:.6rem 1.3rem}
+
+/* hero */
+.hero{padding:clamp(48px,8vw,110px) 0 clamp(56px,8vw,100px);background:linear-gradient(180deg,var(--bg) 0%,var(--sand) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.8rem,7.4vw,5.6rem);font-weight:400}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p.lead{margin:1.6rem 0 2.2rem;max-width:30rem;color:var(--gray);font-size:1.1rem}
+.hero .cta{display:flex;gap:.9rem;flex-wrap:wrap}
+.arch{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:3/4}
+.arch svg{width:100%;height:100%;display:block}
+
+/* strip */
+.strip{border-block:1px solid var(--line);background:var(--bg)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.strip div{padding:1.5rem 1rem;color:var(--gray);font-size:.95rem}
+.strip div+div{border-left:1px solid var(--line)}
+.strip b{display:block;font-family:var(--serif);font-weight:500;font-size:1.35rem;color:var(--ink)}
+
+section{padding:clamp(64px,9vw,120px) 0}
+.head{max-width:34rem;margin-bottom:3rem}
+.head p{color:var(--gray);margin-top:1rem}
+
+/* serviços: lista de preços */
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+.menu h3{font-size:1.9rem;padding-bottom:.8rem;border-bottom:1px solid var(--gold);margin-bottom:.4rem}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{display:flex;align-items:baseline;gap:.6rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.menu li span.n{flex:1}
+.menu li small{display:block;color:var(--gray);font-size:.85rem}
+.menu li b{font-weight:500;color:var(--gold);white-space:nowrap}
+
+/* sobre */
+.about{background:var(--sand)}
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,88px);align-items:center}
+.pill{aspect-ratio:4/5;border-radius:999px 999px 24px 24px;background:linear-gradient(160deg,var(--sand-2),var(--bg));border:1px solid var(--gold);display:grid;place-items:center;max-width:340px;width:100%;justify-self:center}
+.pill span{font-family:var(--serif);font-size:clamp(4rem,10vw,6.5rem);color:var(--gold);font-style:italic}
+.about p+p{margin-top:1.1rem}
+.about p{color:var(--gray)}
+.about h2{margin-bottom:1.4rem}
+.vals{display:flex;gap:2.2rem;margin-top:2rem;flex-wrap:wrap}
+.vals div{font-family:var(--serif);font-size:1.25rem}
+.vals small{display:block;font-family:var(--sans);font-size:.85rem;color:var(--gray)}
+
+/* depoimentos */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+blockquote{margin:0;padding-top:1.2rem;border-top:2px solid var(--gold)}
+blockquote p{font-family:var(--serif);font-size:1.35rem;line-height:1.35}
+blockquote cite{display:block;margin-top:1rem;font-style:normal;color:var(--gray);font-size:.9rem}
+
+/* agendar */
+.book{background:var(--sand)}
+.book .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,88px);align-items:start}
+.book form{background:var(--bg);padding:clamp(22px,3vw,40px);border:1px solid var(--line);border-radius:20px;display:grid;gap:1.1rem}
+label{display:grid;gap:.4rem;font-size:.9rem;color:var(--gray)}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;width:100%}
+input:focus,select:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.info{display:grid;gap:1.4rem;margin-top:2rem}
+.info div{font-family:var(--serif);font-size:1.3rem}
+.info small{display:block;font-family:var(--sans);font-size:.85rem;color:var(--gray)}
+
+footer{padding:2.2rem 0;border-top:1px solid var(--line);color:var(--gray);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media (max-width:860px){
+  nav ul{display:none}
+  .hero .wrap,.about .wrap,.book .wrap{grid-template-columns:1fr}
+  .arch{max-width:280px;order:-1}
+  .menu,.quotes{grid-template-columns:1fr}
+  .strip .wrap{grid-template-columns:1fr}
+  .strip div+div{border-left:0;border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.arch .frame{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s ease-out .2s forwards}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo">Ateliê <span>Aurora</span></a>
+    <nav aria-label="Principal"><ul>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre">O ateliê</a></li>
+      <li><a href="#depoimentos">Clientes</a></li>
+      <li><a href="#agendar">Contato</a></li>
+    </ul></nav>
+    <a class="btn" href="#agendar">Agendar</a>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Sua beleza, <em>sem pressa.</em></h1>
+        <p class="lead">Cabelo, unhas e cuidados com a pele em um espaço calmo, com horário só seu e produtos de qualidade.</p>
+        <div class="cta">
+          <a class="btn" href="#agendar">Agendar horário</a>
+          <a class="btn ghost" href="#servicos">Ver serviços e preços</a>
+        </div>
+      </div>
+      <div class="arch" aria-hidden="true">
+        <svg viewBox="0 0 300 400" role="img">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7EFE4"/><stop offset="1" stop-color="#E2CFB6"/></linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8CD9A"/><stop offset="1" stop-color="#B8924A"/></linearGradient>
+          </defs>
+          <path d="M20 390V150a130 130 0 0 1 260 0v240z" fill="url(#g1)"/>
+          <path class="frame" d="M20 390V150a130 130 0 0 1 260 0v240z" fill="none" stroke="url(#g2)" stroke-width="3"/>
+          <path d="M42 390V152a108 108 0 0 1 216 0v238z" fill="none" stroke="#B8924A" stroke-opacity=".35" stroke-width="1"/>
+          <circle cx="150" cy="170" r="46" fill="none" stroke="url(#g2)" stroke-width="2"/>
+          <path d="M150 124v92M104 170h92" stroke="url(#g2)" stroke-width="1" stroke-opacity=".6"/>
+          <path d="M60 330h180" stroke="#8A8782" stroke-opacity=".35"/>
+          <text x="150" y="362" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="22" fill="#8A8782">desde 2016</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip"><div class="wrap">
+    <div><b>Atendimento com hora marcada</b>Sem fila e sem espera</div>
+    <div><b>Produtos profissionais</b>Marcas de linha premium</div>
+    <div><b>Seg a sáb</b>9h às 19h</div>
+  </div></div>
+
+  <section id="servicos">
+    <div class="wrap">
+      <div class="head">
+        <h2>Serviços e valores</h2>
+        <p>Preços de referência. O valor final é confirmado na avaliação, conforme comprimento e técnica.</p>
+      </div>
+      <div class="menu">
+        <div>
+          <h3>Cabelo</h3>
+          <ul>
+            <li><span class="n">Corte feminino<small>Lavagem e finalização</small></span><b>R$ 90</b></li>
+            <li><span class="n">Escova modelada<small>Todos os comprimentos</small></span><b>R$ 60</b></li>
+            <li><span class="n">Coloração<small>Raiz ou comprimento</small></span><b>a partir de R$ 180</b></li>
+            <li><span class="n">Hidratação profunda<small>Brilho e maciez</small></span><b>R$ 80</b></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Unhas</h3>
+          <ul>
+            <li><span class="n">Manicure<small>Esmaltação tradicional ou em gel</small></span><b>R$ 40</b></li>
+            <li><span class="n">Pedicure<small>Com hidratação</small></span><b>R$ 45</b></li>
+            <li><span class="n">Mão e pé<small>Combo</small></span><b>R$ 80</b></li>
+            <li><span class="n">Alongamento em gel<small>Aplicação completa</small></span><b>R$ 150</b></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Rosto</h3>
+          <ul>
+            <li><span class="n">Limpeza de pele<small>Com extração e máscara</small></span><b>R$ 120</b></li>
+            <li><span class="n">Design de sobrancelhas<small>Com henna opcional</small></span><b>R$ 40</b></li>
+            <li><span class="n">Maquiagem<small>Social ou para eventos</small></span><b>R$ 130</b></li>
+            <li><span class="n">Dia da noiva<small>Teste incluso</small></span><b>sob consulta</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="about">
+    <div class="wrap">
+      <div class="pill" aria-hidden="true"><span>A</span></div>
+      <div>
+        <h2>Um espaço feito para desacelerar</h2>
+        <p>O Ateliê Aurora nasceu da vontade de cuidar de cada cliente sem correria. Aqui você é atendida por quem escuta o que você quer e explica o que é melhor para o seu cabelo, suas unhas e sua pele.</p>
+        <p>Trabalhamos com poucos horários por dia, para que cada atendimento tenha o tempo necessário.</p>
+        <div class="vals">
+          <div>+3.000<small>atendimentos realizados</small></div>
+          <div>8 anos<small>de experiência</small></div>
+          <div>4,9<small>nota média das clientes</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos">
+    <div class="wrap">
+      <div class="head"><h2>O que dizem as clientes</h2></div>
+      <div class="quotes">
+        <blockquote><p>Saí com o cabelo que eu levei meses tentando explicar. Ela entendeu de primeira.</p><cite>Mariana S.</cite></blockquote>
+        <blockquote><p>Ambiente tranquilo e pontualidade de verdade. Virou meu horário fixo do mês.</p><cite>Camila R.</cite></blockquote>
+        <blockquote><p>Fiz meu dia da noiva aqui e foi a melhor decisão. Tudo dentro do combinado.</p><cite>Juliana P.</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="agendar" class="book">
+    <div class="wrap">
+      <div>
+        <h2>Agende seu horário</h2>
+        <p style="color:var(--gray);margin-top:1rem;max-width:26rem">Preencha e envie. Sua mensagem abre no WhatsApp já pronta, e confirmamos o horário por lá.</p>
+        <div class="info">
+          <div>Rua das Flores, 120<small>Centro</small></div>
+          <div>Seg a sáb, 9h às 19h<small>Domingo fechado</small></div>
+          <div>@atelieaurora<small>Instagram</small></div>
+        </div>
+      </div>
+      <form id="f" autocomplete="off">
+        <label>Seu nome<input id="nome" required placeholder="Maria Silva"></label>
+        <label>Serviço
+          <select id="serv">
+            <option>Corte feminino</option><option>Escova modelada</option><option>Coloração</option><option>Hidratação profunda</option>
+            <option>Manicure</option><option>Pedicure</option><option>Alongamento em gel</option>
+            <option>Limpeza de pele</option><option>Design de sobrancelhas</option><option>Maquiagem</option><option>Dia da noiva</option>
+          </select>
+        </label>
+        <div class="row">
+          <label>Dia preferido<input id="dia" type="date"></label>
+          <label>Período
+            <select id="per"><option>Manhã</option><option>Tarde</option></select>
+          </label>
+        </div>
+        <a id="wa" class="btn" href="#agendar" target="_blank" rel="noopener" style="text-align:center">Enviar pelo WhatsApp</a>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Ateliê Aurora</span><span>Cabelo · Unhas · Rosto</span></div></footer>
+
+<script>
+(function(){
+  var NUM="5500000000000"; // troque pelo WhatsApp do salão (55 + DDD + número)
+  var f=document.getElementById("f"),a=document.getElementById("wa");
+  function upd(){
+    var n=document.getElementById("nome").value.trim()||"cliente";
+    var s=document.getElementById("serv").value;
+    var d=document.getElementById("dia").value;
+    var p=document.getElementById("per").value.toLowerCase();
+    var dd=d?d.split("-").reverse().join("/"):"a combinar";
+    var m="Olá! Sou "+n+" e gostaria de agendar: "+s+". Dia: "+dd+", período da "+p+".";
+    a.href="https://wa.me/"+NUM+"?text="+encodeURIComponent(m);
+  }
+  f.addEventListener("input",upd);f.addEventListener("submit",function(e){e.preventDefault()});upd();
+})();
+</script>
+</body>
+</html>
